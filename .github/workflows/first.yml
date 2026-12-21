@@ -2,10 +2,10 @@ name: "first Workflow"
 on: 
     push:
     pull_request:
-        # branches:
-        #     - main
-        #     - dev
-        #     - qa
+        branches:
+            - main
+            - dev
+            - qa
 jobs:
     firstjob:
         runs-on: ubuntu-latest
