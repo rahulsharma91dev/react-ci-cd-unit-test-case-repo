@@ -1,7 +1,6 @@
 import {render, screen, cleanup} from "@testing-library/react";
 import {test, expect, afterEach} from "vitest";
 import App from "./App";
-import React from "react";
 
 afterEach(()=>{
  cleanup()
