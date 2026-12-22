@@ -57,6 +57,7 @@ jobs:
               run: npm run lint
            
     testJob:
+        needs: lintJob
         runs-on: ubuntu-latest
         steps:            
             - name: run test cases
