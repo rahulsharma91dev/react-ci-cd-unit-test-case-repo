@@ -21,8 +21,19 @@ jobs:
 
             - name: install dependency
               run: npm ci
+
             - name: run Eslint in app
               run: npm run lint
+            
+            - name: run test cases
+              run: npm run test
 
             - name: make react build
               run: npm run build
+            
+            - name: create artifacts
+              uses: actions/upload-artifact@v4
+              with:
+                    name: react build
+                    path: dist/
+                    retention-days: 7
