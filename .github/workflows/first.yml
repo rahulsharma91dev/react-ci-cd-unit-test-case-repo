@@ -76,6 +76,7 @@ jobs:
 
     
     buildJob:
+        needs: [lintJob, testJob]
         runs-on: ubuntu-latest
         steps:  
         - name: checkout
@@ -89,7 +90,7 @@ jobs:
 
         - name: install dependency
           run: npm ci     
-          
+
         - name: make react build
           run: npm run build
             
