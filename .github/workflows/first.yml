@@ -7,7 +7,38 @@ on:
             - dev
             - qa
 jobs:
-    firstjob:
+    # firstjob:
+    #     runs-on: ubuntu-latest
+    #     steps:
+    #         - name: checkout
+    #           uses: actions/checkout@v4
+            
+    #         - name: steup node
+    #           uses: actions/setup-node@v4
+    #           with:
+    #             node-version: 24
+    #             cache: npm
+
+    #         - name: install dependency
+    #           run: npm ci
+
+    #         - name: run Eslint in app
+    #           run: npm run lint
+            
+    #         - name: run test cases
+    #           run: npm run test
+
+    #         - name: make react build
+    #           run: npm run build
+            
+    #         - name: create artifacts
+    #           uses: actions/upload-artifact@v4
+    #           with:
+    #                 name: react build
+    #                 path: dist/
+    #                 retention-days: 7
+
+    lintJob:
         runs-on: ubuntu-latest
         steps:
             - name: checkout
@@ -24,7 +55,10 @@ jobs:
 
             - name: run Eslint in app
               run: npm run lint
-            
+           
+    testJob:
+        runs-on: ubuntu-latest
+        steps:            
             - name: run test cases
               run: npm run test
 
