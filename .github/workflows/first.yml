@@ -78,6 +78,10 @@ jobs:
     buildJob:
         needs: [lintJob, testJob]
         runs-on: ubuntu-latest
+
+        # env: 
+        #     VERCEL_ORG_ID: "${{secrets.VERCEL_TOKEN}}"
+        #     VERCEL_PROJECT_ID: 
         steps:  
         - name: checkout
           uses: actions/checkout@v4
@@ -100,5 +104,27 @@ jobs:
                 name: react build
                 path: dist/
                 retention-days: 7
-                    
-                    
+
+        # this code is deploye generated build on vercel
+        # - name: "deploye vercel cli"
+        #   run: npm install --global vercel
+
+        # - name: deployment on vercel
+        #   run: vercel deploye dist  --prod --yes --token="${{secrets.VERCEL_TOKEN}}"
+
+
+
+    # this code is for direct deploye on vercel
+
+    # deployeJob:
+    #         needs: buildJob
+    #         runs-on: ubuntu-latest
+    #         steps:  
+    #         - name: checkout
+    #           uses: actions/checkout@v4
+            
+    #         - name: "deploye vercel cli"
+    #           run: npm install --global vercel
+
+    #         - name: deployment on vercel
+    #           run: vercel  --prod --yes --token="${{secrets.VERCEL_TOKEN}}"
